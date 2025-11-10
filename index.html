@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Sekolah Dasar</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .login-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-header h1 {
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #7f8c8d;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        /* Dashboard Styles */
+        .sidebar {
+            width: 250px;
+            background-color: var(--secondary);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            background-color: var(--dark);
+            text-align: center;
+        }
+
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+
+        .menu-item {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-item.active {
+            background-color: var(--primary);
+        }
+
+        .menu-item i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-navbar {
+            background-color: white;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+        }
+
+        .content {
+            padding: 1.5rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .page-title {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1rem 1.5rem;
+            background-color: var(--light);
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background-color: var(--light);
+            font-weight: 600;
+        }
+
+        .btn-sm {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar .menu-text {
+                display: none;
+            }
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>Sistem Manajemen Sekolah</h1>
+                <p>Silakan masuk ke akun Anda</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Masuk</button>
+            </form>
+            <div style="text-align: center; margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">
+                <p>Demo: username & password bisa dikosongkan</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="container hidden">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Menu Utama</h2>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-page="dashboardPage">
+                    <i>📊</i> <span class="menu-text">Dashboard</span>
+                </div>
+                <div class="menu-item" data-page="studentsPage">
+                    <i>👨‍🎓</i> <span class="menu-text">Data Siswa</span>
+                </div>
+                <div class="menu-item" data-page="teachersPage">
+                    <i>👩‍🏫</i> <span class="menu-text">Data Guru</span>
+                </div>
+                <div class="menu-item" data-page="classesPage">
+                    <i>🏫</i> <span class="menu-text">Data Kelas</span>
+                </div>
+                <div class="menu-item" data-page="subjectsPage">
+                    <i>📚</i> <span class="menu-text">Mata Pelajaran</span>
+                </div>
+                <div class="menu-item" data-page="attendancePage">
+                    <i>📅</i> <span class="menu-text">Presensi</span>
+                </div>
+                <div class="menu-item" data-page="reportsPage">
+                    <i>📋</i> <span class="menu-text">Laporan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navbar -->
+            <div class="top-navbar">
+                <h3 id="currentPageTitle">Dashboard</h3>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Guru+SD&background=3498db&color=fff" alt="User">
+                    <span>Guru SD</span>
+                    <button id="logoutBtn" class="btn btn-danger btn-sm" style="margin-left: 1rem;">Keluar</button>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page-content">
+                    <h2 class="page-title">Dashboard</h2>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number">245</div>
+                            <div class="stat-label">Jumlah Siswa</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">18</div>
+                            <div class="stat-label">Jumlah Guru</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Jumlah Kelas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">95%</div>
+                            <div class="stat-label">Kehadiran Hari Ini</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Aktivitas Terbaru</div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tanggal</th>
+                                        <th>Aktivitas</th>
+                                        <th>Oleh</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>15 Nov 2023</td>
+                                        <td>Input nilai ulangan matematika kelas 5A</td>
+                                        <td>Bu Sari</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14 Nov 2023</td>
+                                        <td>Update data siswa baru</td>
+                                        <td>Pak Budi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13 Nov 2023</td>
+                                        <td>Input presensi harian</td>
+                                        <td>Bu Rina</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Page -->
+                <div id="studentsPage" class="page-content hidden">
+                    <h2 class="page-title">Data Siswa</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            Daftar Siswa
+                            <button class="btn btn-primary btn-sm" style="float: right;">Tambah Siswa</button>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>NIS</th>
+                                        <th>Nama</th>
+                                        <th>Kelas</th>
+                                        <th>Jenis Kelamin</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2023001</td>
+                                        <td>Ahmad Fauzi</td>
+                                        <td>5A</td>
+                                        <td>Laki-laki</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2023002</td>
+                                        <td>Siti Rahma</td>
+                                        <td>5A</td>
+                                        <td>Perempuan</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2023003</td>
+                                        <td>Budi Santoso</td>
+                                        <td>5B</td>
+                                        <td>Laki-laki</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teachers Page -->
+                <div id="teachersPage" class="page-content hidden">
+                    <h2 class="page-title">Data Guru</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            Daftar Guru
+                            <button class="btn btn-primary btn-sm" style="float: right;">Tambah Guru</button>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>NIP</th>
+                                        <th>Nama</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Kelas Wali</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>198003012003012001</td>
+                                        <td>Drs. Budi Santoso</td>
+                                        <td>Matematika</td>
+                                        <td>5A</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>198104022003022002</td>
+                                        <td>Dra. Sari Indah</td>
+                                        <td>Bahasa Indonesia</td>
+                                        <td>5B</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>198205032003032003</td>
+                                        <td>Rina Wijaya, S.Pd</td>
+                                        <td>IPA</td>
+                                        <td>4A</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Classes Page -->
+                <div id="classesPage" class="page-content hidden">
+                    <h2 class="page-title">Data Kelas</h2>
+                    
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Kelas 1</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Kelas 2</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Kelas 3</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Kelas 4</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Kelas 5</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label">Kelas 6</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">Daftar Kelas</div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kelas</th>
+                                        <th>Wali Kelas</th>
+                                        <th>Jumlah Siswa</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1A</td>
+                                        <td>Bu Ani</td>
+                                        <td>25</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Detail</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>1B</td>
+                                        <td>Bu Rini</td>
+                                        <td>24</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Detail</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2A</td>
+                                        <td>Bu Sari</td>
+                                        <td>26</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Detail</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subjects Page -->
+                <div id="subjectsPage" class="page-content hidden">
+                    <h2 class="page-title">Mata Pelajaran</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            Daftar Mata Pelajaran
+                            <button class="btn btn-primary btn-sm" style="float: right;">Tambah Mapel</button>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Guru Pengampu</th>
+                                        <th>Kelas</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>MAT-5</td>
+                                        <td>Matematika</td>
+                                        <td>Drs. Budi Santoso</td>
+                                        <td>5A, 5B, 5C</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>BIN-5</td>
+                                        <td>Bahasa Indonesia</td>
+                                        <td>Dra. Sari Indah</td>
+                                        <td>5A, 5B, 5C</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>IPA-5</td>
+                                        <td>Ilmu Pengetahuan Alam</td>
+                                        <td>Rina Wijaya, S.Pd</td>
+                                        <td>5A, 5B, 5C</td>
+                                        <td>
+                                            <button class="btn btn-success btn-sm">Edit</button>
+                                            <button class="btn btn-danger btn-sm">Hapus</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Page -->
+                <div id="attendancePage" class="page-content hidden">
+                    <h2 class="page-title">Presensi</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            Input Presensi Harian
+                            <div style="float: right;">
+                                <input type="date" id="attendanceDate" class="form-control" style="display: inline-block; width: auto;">
+                                <button class="btn btn-primary btn-sm">Simpan</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>NIS</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Kelas</th>
+                                        <th>Status</th>
+                                        <th>Keterangan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2023001</td>
+                                        <td>Ahmad Fauzi</td>
+                                        <td>5A</td>
+                                        <td>
+                                            <select class="form-control">
+                                                <option value="hadir">Hadir</option>
+                                                <option value="sakit">Sakit</option>
+                                                <option value="izin">Izin</option>
+                                                <option value="alpha">Alpha</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" placeholder="Keterangan">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2023002</td>
+                                        <td>Siti Rahma</td>
+                                        <td>5A</td>
+                                        <td>
+                                            <select class="form-control">
+                                                <option value="hadir">Hadir</option>
+                                                <option value="sakit">Sakit</option>
+                                                <option value="izin">Izin</option>
+                                                <option value="alpha">Alpha</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" placeholder="Keterangan">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>2023003</td>
+                                        <td>Budi Santoso</td>
+                                        <td>5B</td>
+                                        <td>
+                                            <select class="form-control">
+                                                <option value="hadir">Hadir</option>
+                                                <option value="sakit">Sakit</option>
+                                                <option value="izin">Izin</option>
+                                                <option value="alpha">Alpha</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <input type="text" class="form-control" placeholder="Keterangan">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reportsPage" class="page-content hidden">
+                    <h2 class="page-title">Laporan</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">Cetak Laporan</div>
+                        <div class="card-body">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+                                <div class="stat-card" style="cursor: pointer;" onclick="alert('Fitur cetak laporan siswa akan segera tersedia')">
+                                    <div class="stat-number">📄</div>
+                                    <div class="stat-label">Laporan Siswa</div>
+                                </div>
+                                <div class="stat-card" style="cursor: pointer;" onclick="alert('Fitur cetak laporan nilai akan segera tersedia')">
+                                    <div class="stat-number">📊</div>
+                                    <div class="stat-label">Laporan Nilai</div>
+                                </div>
+                                <div class="stat-card" style="cursor: pointer;" onclick="alert('Fitur cetak laporan kehadiran akan segera tersedia')">
+                                    <div class="stat-number">📅</div>
+                                    <div class="stat-label">Laporan Kehadiran</div>
+                                </div>
+                                <div class="stat-card" style="cursor: pointer;" onclick="alert('Fitur cetak rapor akan segera tersedia')">
+                                    <div class="stat-number">🎓</div>
+                                    <div class="stat-label">Rapor Siswa</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current date for attendance
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('attendanceDate').value = today;
+        });
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation - in a real app, this would connect to a backend
+            if (username || password) {
+                // Hide login page and show dashboard
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+            } else {
+                alert('Silakan isi username dan password!');
+            }
+        });
+
+        // Navigation functionality
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all menu items
+                document.querySelectorAll('.menu-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+                
+                // Add active class to clicked menu item
+                this.classList.add('active');
+                
+                // Hide all pages
+                document.querySelectorAll('.page-content').forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show selected page
+                const pageId = this.getAttribute('data-page');
+                document.getElementById(pageId).classList.remove('hidden');
+                
+                // Update page title
+                const pageTitle = this.querySelector('.menu-text').textContent;
+                document.getElementById('currentPageTitle').textContent = pageTitle;
+            });
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                // Show login page and hide dashboard
+                document.getElementById('dashboard').classList.add('hidden');
+                document.getElementById('loginPage').classList.remove('hidden');
+                
+                // Reset form
+                document.getElementById('loginForm').reset();
+            }
+        });
+    </script>
+</body>
+</html>
