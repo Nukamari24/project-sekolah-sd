@@ -3,16 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Manajemen Sekolah Dasar</title>
+    <title>SDN 1 Karangpawitan - Sistem Manajemen Sekolah</title>
+    <!-- Chart.js untuk grafik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #3498db;
             --secondary: #2c3e50;
-            --success: #2ecc71;
+            --success: #27ae60;
             --warning: #f39c12;
             --danger: #e74c3c;
+            --info: #17a2b8;
             --light: #ecf0f1;
             --dark: #34495e;
+            --purple: #9b59b6;
+            --orange: #e67e22;
         }
 
         * {
@@ -23,8 +30,9 @@
         }
 
         body {
-            background-color: #f5f7fa;
+            background-color: #f8f9fa;
             color: #333;
+            line-height: 1.6;
         }
 
         .container {
@@ -40,88 +48,144 @@
             width: 100%;
             height: 100vh;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="%23ffffff10" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
         }
 
         .login-box {
             background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
             width: 100%;
-            max-width: 400px;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .login-box:hover {
+            transform: translateY(-5px);
         }
 
         .login-header {
             text-align: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .school-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
         .login-header h1 {
             color: var(--secondary);
             margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
         }
 
         .login-header p {
             color: #7f8c8d;
+            font-size: 1rem;
         }
 
         .form-group {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 0.5rem;
             color: var(--secondary);
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .form-control {
             width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            padding: 0.85rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
             font-size: 1rem;
-            transition: border 0.3s;
+            transition: all 0.3s;
+            background: #f8f9fa;
         }
 
         .form-control:focus {
             border-color: var(--primary);
             outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
         }
 
         .btn {
-            padding: 0.75rem 1.5rem;
+            padding: 0.85rem 1.5rem;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             font-size: 1rem;
             cursor: pointer;
             transition: all 0.3s;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
         }
 
         .btn-primary {
-            background-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary), #2980b9);
             color: white;
             width: 100%;
         }
 
         .btn-primary:hover {
-            background-color: #2980b9;
             transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(52, 152, 219, 0.3);
         }
 
         .btn-success {
-            background-color: var(--success);
+            background: linear-gradient(135deg, var(--success), #219653);
             color: white;
         }
 
         .btn-warning {
-            background-color: var(--warning);
+            background: linear-gradient(135deg, var(--warning), #e67e22);
             color: white;
         }
 
         .btn-danger {
-            background-color: var(--danger);
+            background: linear-gradient(135deg, var(--danger), #c0392b);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, var(--info), #138496);
+            color: white;
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, var(--purple), #8e44ad);
             color: white;
         }
 
@@ -132,16 +196,49 @@
 
         /* Dashboard Styles */
         .sidebar {
-            width: 250px;
-            background-color: var(--secondary);
+            width: 280px;
+            background: linear-gradient(180deg, var(--secondary), #1a252f);
             color: white;
             transition: all 0.3s;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
         }
 
         .sidebar-header {
             padding: 1.5rem;
-            background-color: var(--dark);
+            background-color: rgba(0,0,0,0.2);
             text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .school-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .school-logo-sidebar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .school-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .school-address {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
         }
 
         .sidebar-menu {
@@ -149,78 +246,228 @@
         }
 
         .menu-item {
-            padding: 0.75rem 1.5rem;
+            padding: 0.85rem 1.5rem;
             display: flex;
             align-items: center;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+            margin: 0.2rem 0.5rem;
+            border-radius: 0 8px 8px 0;
         }
 
         .menu-item:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--primary);
         }
 
         .menu-item.active {
-            background-color: var(--primary);
+            background: rgba(52, 152, 219, 0.2);
+            border-left-color: var(--primary);
         }
 
         .menu-item i {
             margin-right: 0.75rem;
             width: 20px;
             text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .menu-text {
+            font-weight: 500;
         }
 
         .main-content {
             flex: 1;
             display: flex;
             flex-direction: column;
+            background: #f8f9fa;
         }
 
         .top-navbar {
-            background-color: white;
-            padding: 1rem 1.5rem;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .page-title {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.5rem;
         }
 
         .user-info {
             display: flex;
             align-items: center;
+            gap: 1rem;
         }
 
-        .user-info img {
-            width: 40px;
-            height: 40px;
+        .user-avatar {
+            width: 45px;
+            height: 45px;
             border-radius: 50%;
-            margin-right: 0.75rem;
+            background: linear-gradient(135deg, var(--primary), var(--info));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .user-role {
+            font-size: 0.85rem;
+            color: #6c757d;
         }
 
         .content {
-            padding: 1.5rem;
+            padding: 2rem;
             flex: 1;
             overflow-y: auto;
         }
 
-        .page-title {
-            margin-bottom: 1.5rem;
-            color: var(--secondary);
+        /* Dashboard Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
         }
 
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .stat-card.students { border-left-color: var(--primary); }
+        .stat-card.teachers { border-left-color: var(--success); }
+        .stat-card.classes { border-left-color: var(--warning); }
+        .stat-card.subjects { border-left-color: var(--danger); }
+        .stat-card.questions { border-left-color: var(--purple); }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.students { background: linear-gradient(135deg, var(--primary), #2980b9); }
+        .stat-icon.teachers { background: linear-gradient(135deg, var(--success), #219653); }
+        .stat-icon.classes { background: linear-gradient(135deg, var(--warning), #e67e22); }
+        .stat-icon.subjects { background: linear-gradient(135deg, var(--danger), #c0392b); }
+        .stat-icon.questions { background: linear-gradient(135deg, var(--purple), #8e44ad); }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .stat-change {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.25rem;
+        }
+
+        .stat-change.positive { color: var(--success); }
+        .stat-change.negative { color: var(--danger); }
+
+        /* Charts Section */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* Cards */
         .card {
             background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             margin-bottom: 1.5rem;
             overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
         }
 
         .card-header {
-            padding: 1rem 1.5rem;
+            padding: 1.25rem 1.5rem;
             background-color: var(--light);
-            border-bottom: 1px solid #eee;
-            font-weight: 600;
+            border-bottom: 1px solid #e9ecef;
+            font-weight: 700;
+            color: var(--secondary);
             display: flex;
             justify-content: between;
             align-items: center;
@@ -230,56 +477,55 @@
             padding: 1.5rem;
         }
 
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .stat-card {
-            background: white;
-            border-radius: 8px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--dark);
-            font-size: 0.9rem;
-        }
-
+        /* Tables */
         table {
             width: 100%;
             border-collapse: collapse;
         }
 
         table th, table td {
-            padding: 0.75rem;
+            padding: 0.85rem;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #e9ecef;
         }
 
         table th {
-            background-color: var(--light);
-            font-weight: 600;
+            background-color: #f8f9fa;
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 0.9rem;
         }
 
-        .hidden {
-            display: none !important;
+        table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 0.35rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .badge-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
         }
 
         /* Modal Styles */
@@ -294,23 +540,44 @@
             justify-content: center;
             align-items: center;
             z-index: 1000;
+            backdrop-filter: blur(5px);
         }
 
         .modal-content {
             background: white;
             padding: 2rem;
-            border-radius: 10px;
+            border-radius: 15px;
             width: 90%;
-            max-width: 500px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-header {
             margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: between;
+            align-items: center;
         }
 
-        .modal-header h3 {
+        .modal-title {
             color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6c757d;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
         }
 
         .form-row {
@@ -325,44 +592,136 @@
             margin-top: 1.5rem;
         }
 
-        /* Notification */
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 1rem 1.5rem;
-            border-radius: 5px;
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+
+        .file-upload i {
+            font-size: 3rem;
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .file-upload-text {
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        /* Materials Grid */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .material-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+
+        .material-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .material-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .material-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), #2980b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: white;
-            z-index: 1001;
-            animation: slideInRight 0.3s ease;
+            font-size: 1.25rem;
         }
 
-        .notification.success {
-            background-color: var(--success);
+        .material-title {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.1rem;
         }
 
-        .notification.error {
-            background-color: var(--danger);
+        .material-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
         }
 
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+        .material-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-3 {
+            margin-bottom: 1rem;
+        }
+
+        .mt-3 {
+            margin-top: 1rem;
         }
 
         /* Responsive */
+        @media (max-width: 1200px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 768px) {
             .sidebar {
                 width: 70px;
             }
-            .sidebar .menu-text {
+            .sidebar .menu-text, 
+            .sidebar .school-name,
+            .sidebar .school-address {
                 display: none;
+            }
+            .school-logo-sidebar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
             }
             .stats-container {
                 grid-template-columns: 1fr;
             }
             .form-row {
                 grid-template-columns: 1fr;
+            }
+            .top-navbar {
+                padding: 1rem;
+            }
+            .content {
+                padding: 1rem;
             }
         }
     </style>
@@ -372,19 +731,24 @@
     <div id="loginPage" class="login-container">
         <div class="login-box">
             <div class="login-header">
-                <h1>Sistem Manajemen Sekolah</h1>
-                <p>Silakan masuk ke akun Anda</p>
+                <div class="school-logo">
+                    <i class="fas fa-school"></i>
+                </div>
+                <h1>SDN 1 Karangpawitan</h1>
+                <p>Sistem Manajemen Sekolah Dasar</p>
             </div>
             <form id="loginForm">
                 <div class="form-group">
-                    <label for="username">Username</label>
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
                     <input type="text" id="username" class="form-control" placeholder="Masukkan username">
                 </div>
                 <div class="form-group">
-                    <label for="password">Password</label>
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
                     <input type="password" id="password" class="form-control" placeholder="Masukkan password">
                 </div>
-                <button type="submit" class="btn btn-primary">Masuk</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </button>
             </form>
             <div style="text-align: center; margin-top: 1rem; color: #7f8c8d; font-size: 0.9rem;">
                 <p>Demo: username & password bisa dikosongkan</p>
@@ -397,29 +761,35 @@
         <!-- Sidebar -->
         <div class="sidebar">
             <div class="sidebar-header">
-                <h2>Menu Utama</h2>
+                <div class="school-info">
+                    <div class="school-logo-sidebar">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="school-name">SDN 1 Karangpawitan</div>
+                    <div class="school-address">Karangpawitan, Garut</div>
+                </div>
             </div>
             <div class="sidebar-menu">
                 <div class="menu-item active" data-page="dashboardPage">
-                    <i>📊</i> <span class="menu-text">Dashboard</span>
+                    <i class="fas fa-tachometer-alt"></i> <span class="menu-text">Dashboard</span>
                 </div>
                 <div class="menu-item" data-page="studentsPage">
-                    <i>👨‍🎓</i> <span class="menu-text">Data Siswa</span>
+                    <i class="fas fa-user-graduate"></i> <span class="menu-text">Data Siswa</span>
                 </div>
                 <div class="menu-item" data-page="teachersPage">
-                    <i>👩‍🏫</i> <span class="menu-text">Data Guru</span>
+                    <i class="fas fa-chalkboard-teacher"></i> <span class="menu-text">Data Guru</span>
                 </div>
                 <div class="menu-item" data-page="classesPage">
-                    <i>🏫</i> <span class="menu-text">Data Kelas</span>
+                    <i class="fas fa-door-open"></i> <span class="menu-text">Data Kelas</span>
                 </div>
                 <div class="menu-item" data-page="subjectsPage">
-                    <i>📚</i> <span class="menu-text">Mata Pelajaran</span>
+                    <i class="fas fa-book"></i> <span class="menu-text">Mata Pelajaran</span>
                 </div>
-                <div class="menu-item" data-page="attendancePage">
-                    <i>📅</i> <span class="menu-text">Presensi</span>
+                <div class="menu-item" data-page="materialsPage">
+                    <i class="fas fa-book-reader"></i> <span class="menu-text">Materi Pembelajaran</span>
                 </div>
-                <div class="menu-item" data-page="reportsPage">
-                    <i>📋</i> <span class="menu-text">Laporan</span>
+                <div class="menu-item" data-page="questionsPage">
+                    <i class="fas fa-question-circle"></i> <span class="menu-text">Bank Soal</span>
                 </div>
             </div>
         </div>
@@ -428,11 +798,18 @@
         <div class="main-content">
             <!-- Top Navbar -->
             <div class="top-navbar">
-                <h3 id="currentPageTitle">Dashboard</h3>
+                <h3 class="page-title" id="currentPageTitle">Dashboard</h3>
                 <div class="user-info">
-                    <img src="https://ui-avatars.com/api/?name=Guru+SD&background=3498db&color=fff" alt="User">
-                    <span>Guru SD</span>
-                    <button id="logoutBtn" class="btn btn-danger btn-sm" style="margin-left: 1rem;">Keluar</button>
+                    <div class="user-details">
+                        <div class="user-name">Guru SD</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-danger btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Keluar
+                    </button>
                 </div>
             </div>
 
@@ -440,29 +817,75 @@
             <div class="content">
                 <!-- Dashboard Page -->
                 <div id="dashboardPage" class="page-content">
-                    <h2 class="page-title">Dashboard</h2>
-                    
                     <div class="stats-container">
-                        <div class="stat-card">
-                            <div class="stat-number" id="studentsCount">0</div>
-                            <div class="stat-label">Jumlah Siswa</div>
+                        <div class="stat-card students">
+                            <div class="stat-icon students">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="studentsCount">0</div>
+                                <div class="stat-label">Jumlah Siswa</div>
+                                <div class="stat-change positive">+12% dari bulan lalu</div>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number" id="teachersCount">0</div>
-                            <div class="stat-label">Jumlah Guru</div>
+                        <div class="stat-card teachers">
+                            <div class="stat-icon teachers">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="teachersCount">0</div>
+                                <div class="stat-label">Jumlah Guru</div>
+                                <div class="stat-change positive">+2 guru baru</div>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number">12</div>
-                            <div class="stat-label">Jumlah Kelas</div>
+                        <div class="stat-card classes">
+                            <div class="stat-icon classes">
+                                <i class="fas fa-door-open"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="classesCount">0</div>
+                                <div class="stat-label">Jumlah Kelas</div>
+                                <div class="stat-change">6 rombongan belajar</div>
+                            </div>
                         </div>
-                        <div class="stat-card">
-                            <div class="stat-number">95%</div>
-                            <div class="stat-label">Kehadiran Hari Ini</div>
+                        <div class="stat-card questions">
+                            <div class="stat-icon questions">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="questionsCount">0</div>
+                                <div class="stat-label">Bank Soal</div>
+                                <div class="stat-change positive">+25 soal baru</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">Distribusi Siswa per Kelas</div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="studentsChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-title">Status Guru</div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="teachersChart"></canvas>
+                            </div>
                         </div>
                     </div>
 
                     <div class="card">
-                        <div class="card-header">Aktivitas Terbaru</div>
+                        <div class="card-header">
+                            <span>Aktivitas Terbaru</span>
+                            <button class="btn btn-primary btn-sm">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
                         <div class="card-body">
                             <table id="activitiesTable">
                                 <thead>
@@ -470,11 +893,12 @@
                                         <th>Tanggal</th>
                                         <th>Aktivitas</th>
                                         <th>Oleh</th>
+                                        <th>Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td colspan="3" style="text-align: center;">Belum ada aktivitas</td>
+                                        <td colspan="4" style="text-align: center;">Memuat aktivitas...</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -488,8 +912,10 @@
                     
                     <div class="card">
                         <div class="card-header">
-                            Daftar Siswa
-                            <button id="addStudentBtn" class="btn btn-primary btn-sm">➕ Tambah Siswa</button>
+                            <span>Daftar Siswa</span>
+                            <button id="addStudentBtn" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus"></i> Tambah Siswa
+                            </button>
                         </div>
                         <div class="card-body">
                             <table>
@@ -504,7 +930,7 @@
                                 </thead>
                                 <tbody id="studentsTableBody">
                                     <tr>
-                                        <td colspan="5" style="text-align: center;">Belum ada data siswa</td>
+                                        <td colspan="5" style="text-align: center;">Memuat data siswa...</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -512,425 +938,1161 @@
                     </div>
                 </div>
 
-                <!-- Other Pages (Teachers, Classes, etc.) -->
+                <!-- Teachers Page -->
                 <div id="teachersPage" class="page-content hidden">
                     <h2 class="page-title">Data Guru</h2>
+                    
                     <div class="card">
                         <div class="card-header">
-                            Daftar Guru
-                            <button class="btn btn-primary btn-sm">➕ Tambah Guru</button>
+                            <span>Daftar Guru</span>
+                            <button id="addTeacherBtn" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus"></i> Tambah Guru
+                            </button>
                         </div>
                         <div class="card-body">
-                            <p>Fitur data guru akan segera tersedia</p>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>NIP</th>
+                                        <th>Nama</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Kelas Wali</th>
+                                        <th>Status</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teachersTableBody">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center;">Memuat data guru...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
 
-                <!-- Other pages remain similar -->
+                <!-- Classes Page -->
                 <div id="classesPage" class="page-content hidden">
                     <h2 class="page-title">Data Kelas</h2>
-                    <p>Fitur data kelas akan segera tersedia</p>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Daftar Kelas</span>
+                            <button id="addClassBtn" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus"></i> Tambah Kelas
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="materials-grid" id="classesGrid">
+                                <!-- Kelas akan dimuat di sini -->
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Subjects Page -->
                 <div id="subjectsPage" class="page-content hidden">
                     <h2 class="page-title">Mata Pelajaran</h2>
-                    <p>Fitur mata pelajaran akan segera tersedia</p>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Daftar Mata Pelajaran</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="materials-grid" id="subjectsGrid">
+                                <!-- Mata pelajaran akan dimuat di sini -->
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div id="attendancePage" class="page-content hidden">
-                    <h2 class="page-title">Presensi</h2>
-                    <p>Fitur presensi akan segera tersedia</p>
+                <!-- Materials Page -->
+                <div id="materialsPage" class="page-content hidden">
+                    <h2 class="page-title">Materi Pembelajaran</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Materi per Kelas</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="materials-grid" id="materialsGrid">
+                                <!-- Materi pembelajaran akan dimuat di sini -->
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <div id="reportsPage" class="page-content hidden">
-                    <h2 class="page-title">Laporan</h2>
-                    <p>Fitur laporan akan segera tersedia</p>
+                <!-- Questions Page -->
+                <div id="questionsPage" class="page-content hidden">
+                    <h2 class="page-title">Bank Soal</h2>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Upload Soal</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div class="file-upload-text">
+                                    <h4>Klik untuk upload file soal</h4>
+                                    <p>Format yang didukung: PDF, DOC, DOCX, PPT (Maks. 10MB)</p>
+                                </div>
+                                <input type="file" id="fileInput" hidden accept=".pdf,.doc,.docx,.ppt,.pptx">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-upload"></i> Pilih File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Daftar Soal</span>
+                        </div>
+                        <div class="card-body">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama File</th>
+                                        <th>Kelas</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Tanggal Upload</th>
+                                        <th>Ukuran</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="questionsTableBody">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center;">Belum ada soal yang diupload</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Student Modal -->
-    <div id="studentModal" class="modal hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modalTitle">Tambah Siswa Baru</h3>
-            </div>
-            <form id="studentForm">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nis">NIS *</label>
-                        <input type="text" id="nis" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="studentName">Nama Lengkap *</label>
-                        <input type="text" id="studentName" class="form-control" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="studentClass">Kelas *</label>
-                        <select id="studentClass" class="form-control" required>
-                            <option value="">Pilih Kelas</option>
-                            <option value="1A">Kelas 1A</option>
-                            <option value="1B">Kelas 1B</option>
-                            <option value="2A">Kelas 2A</option>
-                            <option value="2B">Kelas 2B</option>
-                            <option value="3A">Kelas 3A</option>
-                            <option value="3B">Kelas 3B</option>
-                            <option value="4A">Kelas 4A</option>
-                            <option value="4B">Kelas 4B</option>
-                            <option value="5A">Kelas 5A</option>
-                            <option value="5B">Kelas 5B</option>
-                            <option value="6A">Kelas 6A</option>
-                            <option value="6B">Kelas 6B</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="studentGender">Jenis Kelamin *</label>
-                        <select id="studentGender" class="form-control" required>
-                            <option value="">Pilih Jenis Kelamin</option>
-                            <option value="Laki-laki">Laki-laki</option>
-                            <option value="Perempuan">Perempuan</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="studentAddress">Alamat</label>
-                    <textarea id="studentAddress" class="form-control" rows="3" placeholder="Alamat lengkap"></textarea>
-                </div>
-                <div class="modal-actions">
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                    <button type="button" onclick="closeModal()" class="btn btn-danger">Batal</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    <!-- Modals akan ditambahkan di sini -->
+    <!-- Student Modal, Teacher Modal, Class Modal -->
 
     <script>
-        // ==================== DATA MANAGEMENT ====================
-        class DataManager {
-            constructor() {
-                this.students = this.loadFromStorage('students') || [];
-                this.teachers = this.loadFromStorage('teachers') || [];
-                this.activities = this.loadFromStorage('activities') || [];
-            }
-
-            // Save to localStorage
-            saveToStorage(key, data) {
-                localStorage.setItem(key, JSON.stringify(data));
-            }
-
-            // Load from localStorage
-            loadFromStorage(key) {
-                const data = localStorage.getItem(key);
-                return data ? JSON.parse(data) : null;
-            }
-
-            // Student methods
-            addStudent(student) {
-                student.id = Date.now().toString();
-                student.createdAt = new Date().toISOString();
-                this.students.unshift(student);
-                this.saveToStorage('students', this.students);
-                
-                // Add activity
-                this.addActivity(`Menambah siswa: ${student.name}`);
-                
-                return student;
-            }
-
-            getStudents() {
-                return this.students;
-            }
-
-            deleteStudent(studentId) {
-                const student = this.students.find(s => s.id === studentId);
-                this.students = this.students.filter(s => s.id !== studentId);
-                this.saveToStorage('students', this.students);
-                
-                if (student) {
-                    this.addActivity(`Menghapus siswa: ${student.name}`);
-                }
-                
-                return student;
-            }
-
-            // Activity methods
-            addActivity(description) {
-                const activity = {
-                    id: Date.now().toString(),
-                    description: description,
-                    timestamp: new Date().toISOString(),
-                    user: 'Sistem'
-                };
-                this.activities.unshift(activity);
-                this.saveToStorage('activities', this.activities);
-                return activity;
-            }
-
-            getActivities(limit = 5) {
-                return this.activities.slice(0, limit);
-            }
-
-            // Get counts
-            getStudentsCount() {
-                return this.students.length;
-            }
-
-            getTeachersCount() {
-                return this.teachers.length;
-            }
+    // ==================== DATA MANAGEMENT ====================
+    class DataManager {
+        constructor() {
+            this.students = this.loadFromStorage('students') || [];
+            this.teachers = this.loadFromStorage('teachers') || [];
+            this.classes = this.loadFromStorage('classes') || this.initializeClasses();
+            this.subjects = this.loadFromStorage('subjects') || this.initializeSubjects();
+            this.questions = this.loadFromStorage('questions') || [];
+            this.activities = this.loadFromStorage('activities') || [];
+            this.materials = this.loadFromStorage('materials') || this.initializeMaterials();
         }
 
-        // ==================== APPLICATION INITIALIZATION ====================
-        const dataManager = new DataManager();
-
-        document.addEventListener('DOMContentLoaded', function() {
-            initializeApp();
-        });
-
-        function initializeApp() {
-            setupEventListeners();
-            loadSampleData();
+        // Save to localStorage
+        saveToStorage(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
         }
 
-        function setupEventListeners() {
-            // Login form
-            document.getElementById('loginForm').addEventListener('submit', handleLogin);
-            
-            // Logout button
-            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
-            
-            // Add student button
-            document.getElementById('addStudentBtn').addEventListener('click', openStudentModal);
-            
-            // Student form
-            document.getElementById('studentForm').addEventListener('submit', handleStudentSubmit);
-            
-            // Navigation
-            document.querySelectorAll('.menu-item').forEach(item => {
-                item.addEventListener('click', handleNavigation);
-            });
+        // Load from localStorage
+        loadFromStorage(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
         }
 
-        function loadSampleData() {
-            // Add some sample data if empty
-            if (dataManager.getStudentsCount() === 0) {
-                const sampleStudents = [
-                    { nis: '2024001', name: 'Ahmad Fauzi', class: '5A', gender: 'Laki-laki', address: 'Jl. Merdeka No. 123' },
-                    { nis: '2024002', name: 'Siti Rahma', class: '5A', gender: 'Perempuan', address: 'Jl. Sudirman No. 45' },
-                    { nis: '2024003', name: 'Budi Santoso', class: '5B', gender: 'Laki-laki', address: 'Jl. Gatot Subroto No. 67' }
-                ];
-
-                sampleStudents.forEach(student => {
-                    dataManager.addStudent(student);
+        // Initialize default classes (1 rombel per kelas)
+        initializeClasses() {
+            const classes = [];
+            for (let i = 1; i <= 6; i++) {
+                classes.push({
+                    id: `class-${i}`,
+                    name: `Kelas ${i}`,
+                    level: i,
+                    studentCount: 0,
+                    homeroomTeacher: '',
+                    capacity: 32
                 });
-
-                dataManager.addActivity('Data sample siswa telah ditambahkan');
             }
+            this.saveToStorage('classes', classes);
+            return classes;
         }
 
-        // ==================== AUTHENTICATION ====================
-        function handleLogin(e) {
-            e.preventDefault();
-            showDashboard();
-            showNotification('Login berhasil!', 'success');
-            loadDashboardData();
+        // Initialize subjects based on Kurikulum Merdeka 2025
+        initializeSubjects() {
+            const subjects = [
+                // Kelas 1-2
+                { id: 'bindo-1', name: 'Bahasa Indonesia', grade: '1-2', category: 'Literasi' },
+                { id: 'mat-1', name: 'Matematika', grade: '1-2', category: 'Numerasi' },
+                { id: 'pkn-1', name: 'Pendidikan Pancasila', grade: '1-2', category: 'PPKn' },
+                { id: 'seni-1', name: 'Seni Budaya', grade: '1-2', category: 'Seni' },
+                { id: 'pjok-1', name: 'PJOK', grade: '1-2', category: 'Olahraga' },
+                
+                // Kelas 3-4
+                { id: 'bindo-3', name: 'Bahasa Indonesia', grade: '3-4', category: 'Literasi' },
+                { id: 'mat-3', name: 'Matematika', grade: '3-4', category: 'Numerasi' },
+                { id: 'ipa-3', name: 'Ilmu Pengetahuan Alam', grade: '3-4', category: 'Sains' },
+                { id: 'ips-3', name: 'Ilmu Pengetahuan Sosial', grade: '3-4', category: 'Sosial' },
+                { id: 'pkn-3', name: 'Pendidikan Pancasila', grade: '3-4', category: 'PPKn' },
+                { id: 'bing-3', name: 'Bahasa Inggris', grade: '3-4', category: 'Bahasa' },
+                { id: 'seni-3', name: 'Seni Budaya', grade: '3-4', category: 'Seni' },
+                { id: 'pjok-3', name: 'PJOK', grade: '3-4', category: 'Olahraga' },
+                
+                // Kelas 5-6
+                { id: 'bindo-5', name: 'Bahasa Indonesia', grade: '5-6', category: 'Literasi' },
+                { id: 'mat-5', name: 'Matematika', grade: '5-6', category: 'Numerasi' },
+                { id: 'ipa-5', name: 'Ilmu Pengetahuan Alam', grade: '5-6', category: 'Sains' },
+                { id: 'ips-5', name: 'Ilmu Pengetahuan Sosial', grade: '5-6', category: 'Sosial' },
+                { id: 'pkn-5', name: 'Pendidikan Pancasila', grade: '5-6', category: 'PPKn' },
+                { id: 'bing-5', name: 'Bahasa Inggris', grade: '5-6', category: 'Bahasa' },
+                { id: 'seni-5', name: 'Seni Budaya', grade: '5-6', category: 'Seni' },
+                { id: 'pjok-5', name: 'PJOK', grade: '5-6', category: 'Olahraga' },
+                { id: 'tik-5', name: 'Teknologi Informasi', grade: '5-6', category: 'Teknologi' }
+            ];
+            this.saveToStorage('subjects', subjects);
+            return subjects;
         }
 
-        function handleLogout() {
-            if (confirm('Apakah Anda yakin ingin keluar?')) {
-                showLoginPage();
-                document.getElementById('loginForm').reset();
-                showNotification('Anda telah logout', 'info');
-            }
-        }
-
-        // ==================== STUDENT MANAGEMENT ====================
-        function openStudentModal() {
-            document.getElementById('studentModal').classList.remove('hidden');
-            document.getElementById('studentForm').reset();
-            document.getElementById('modalTitle').textContent = 'Tambah Siswa Baru';
-        }
-
-        function closeModal() {
-            document.getElementById('studentModal').classList.add('hidden');
-        }
-
-        function handleStudentSubmit(e) {
-            e.preventDefault();
-            
-            const studentData = {
-                nis: document.getElementById('nis').value,
-                name: document.getElementById('studentName').value,
-                class: document.getElementById('studentClass').value,
-                gender: document.getElementById('studentGender').value,
-                address: document.getElementById('studentAddress').value
+        // Initialize learning materials
+        initializeMaterials() {
+            const materials = [];
+            const topics = {
+                '1': ['Membaca Permulaan', 'Berhitung Dasar', 'Pengenalan Huruf', 'Warna dan Bentuk'],
+                '2': ['Membaca Lancar', 'Operasi Matematika', 'Kosa Kata', 'Lingkungan Sekitar'],
+                '3': ['Membaca Pemahaman', 'Perkalian Pembagian', 'IPA Dasar', 'Sejarah Lokal'],
+                '4': ['Menulis Kreatif', 'Pecahan', 'Sistem Tubuh', 'Peta Indonesia'],
+                '5': ['Bahasa Formal', 'Geometri', 'Energi', 'Sejarah Nasional'],
+                '6': ['Debat Sederhana', 'Statistik', 'Tata Surya', 'Globalisasi']
             };
 
-            // Validate required fields
-            if (!studentData.nis || !studentData.name || !studentData.class || !studentData.gender) {
-                showNotification('Harap isi semua field yang wajib!', 'error');
-                return;
+            for (let grade = 1; grade <= 6; grade++) {
+                topics[grade].forEach(topic => {
+                    materials.push({
+                        id: `material-${grade}-${topic.toLowerCase().replace(/ /g, '-')}`,
+                        title: topic,
+                        grade: grade,
+                        subject: 'Umum',
+                        description: `Materi pembelajaran untuk Kelas ${grade}`,
+                        file: null,
+                        createdAt: new Date().toISOString()
+                    });
+                });
             }
-
-            // Check for duplicate NIS
-            const existingStudent = dataManager.getStudents().find(s => s.nis === studentData.nis);
-            if (existingStudent) {
-                showNotification('NIS sudah terdaftar!', 'error');
-                return;
-            }
-
-            // Add student
-            dataManager.addStudent(studentData);
-            closeModal();
-            showNotification('Data siswa berhasil disimpan!', 'success');
-            
-            // Refresh students table if on students page
-            if (!document.getElementById('studentsPage').classList.contains('hidden')) {
-                loadStudentsToTable();
-            }
-            
-            // Refresh dashboard data
-            loadDashboardData();
+            this.saveToStorage('materials', materials);
+            return materials;
         }
 
-        function loadStudentsToTable() {
-            const students = dataManager.getStudents();
-            const tbody = document.getElementById('studentsTableBody');
+        // Student methods
+        addStudent(student) {
+            student.id = Date.now().toString();
+            student.createdAt = new Date().toISOString();
+            this.students.unshift(student);
+            this.saveToStorage('students', this.students);
             
-            if (students.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Belum ada data siswa</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = students.map(student => `
-                <tr>
-                    <td>${student.nis}</td>
-                    <td>${student.name}</td>
-                    <td>${student.class}</td>
-                    <td>${student.gender}</td>
-                    <td>
-                        <button class="btn btn-success btn-sm" onclick="editStudent('${student.id}')">Edit</button>
-                        <button class="btn btn-danger btn-sm" onclick="deleteStudent('${student.id}')">Hapus</button>
-                    </td>
-                </tr>
-            `).join('');
+            // Update class student count
+            this.updateClassStudentCount(student.class);
+            
+            this.addActivity(`Menambah siswa: ${student.name}`);
+            return student;
         }
 
-        function deleteStudent(studentId) {
-            if (confirm('Apakah Anda yakin ingin menghapus siswa ini?')) {
-                const deletedStudent = dataManager.deleteStudent(studentId);
-                if (deletedStudent) {
-                    showNotification('Siswa berhasil dihapus!', 'success');
-                    loadStudentsToTable();
-                    loadDashboardData();
+        getStudents() {
+            return this.students;
+        }
+
+        deleteStudent(studentId) {
+            const student = this.students.find(s => s.id === studentId);
+            this.students = this.students.filter(s => s.id !== studentId);
+            this.saveToStorage('students', this.students);
+            
+            if (student) {
+                this.updateClassStudentCount(student.class);
+                this.addActivity(`Menghapus siswa: ${student.name}`);
+            }
+            return student;
+        }
+
+        // Teacher methods
+        addTeacher(teacher) {
+            teacher.id = Date.now().toString();
+            teacher.createdAt = new Date().toISOString();
+            this.teachers.unshift(teacher);
+            this.saveToStorage('teachers', this.teachers);
+            
+            this.addActivity(`Menambah guru: ${teacher.name}`);
+            return teacher;
+        }
+
+        getTeachers() {
+            return this.teachers;
+        }
+
+        deleteTeacher(teacherId) {
+            const teacher = this.teachers.find(t => t.id === teacherId);
+            this.teachers = this.teachers.filter(t => t.id !== teacherId);
+            this.saveToStorage('teachers', this.teachers);
+            
+            if (teacher) {
+                this.addActivity(`Menghapus guru: ${teacher.name}`);
+            }
+            return teacher;
+        }
+
+        // Class methods
+        getClasses() {
+            return this.classes;
+        }
+
+        updateClassStudentCount(className) {
+            const classObj = this.classes.find(c => c.name === className);
+            if (classObj) {
+                classObj.studentCount = this.students.filter(s => s.class === className).length;
+                this.saveToStorage('classes', this.classes);
+            }
+        }
+
+        // Subject methods
+        getSubjects() {
+            return this.subjects;
+        }
+
+        getSubjectsByGrade(grade) {
+            return this.subjects.filter(s => s.grade === grade || s.grade.includes(grade));
+        }
+
+        // Material methods
+        getMaterials() {
+            return this.materials;
+        }
+
+        getMaterialsByGrade(grade) {
+            return this.materials.filter(m => m.grade == grade);
+        }
+
+        // Question methods
+        addQuestion(question) {
+            question.id = Date.now().toString();
+            question.createdAt = new Date().toISOString();
+            this.questions.unshift(question);
+            this.saveToStorage('questions', this.questions);
+            
+            this.addActivity(`Mengupload soal: ${question.fileName}`);
+            return question;
+        }
+
+        getQuestions() {
+            return this.questions;
+        }
+
+        deleteQuestion(questionId) {
+            const question = this.questions.find(q => q.id === questionId);
+            this.questions = this.questions.filter(q => q.id !== questionId);
+            this.saveToStorage('questions', this.questions);
+            
+            if (question) {
+                this.addActivity(`Menghapus soal: ${question.fileName}`);
+            }
+            return question;
+        }
+
+        // Activity methods
+        addActivity(description) {
+            const activity = {
+                id: Date.now().toString(),
+                description: description,
+                timestamp: new Date().toISOString(),
+                user: 'Sistem'
+            };
+            this.activities.unshift(activity);
+            this.saveToStorage('activities', this.activities);
+            return activity;
+        }
+
+        getActivities(limit = 5) {
+            return this.activities.slice(0, limit);
+        }
+
+        // Get counts
+        getStudentsCount() {
+            return this.students.length;
+        }
+
+        getTeachersCount() {
+            return this.teachers.filter(t => t.status === 'Aktif').length;
+        }
+
+        getClassesCount() {
+            return this.classes.length;
+        }
+
+        getQuestionsCount() {
+            return this.questions.length;
+        }
+
+        // Get students distribution by class
+        getStudentsDistribution() {
+            const distribution = {};
+            this.classes.forEach(classObj => {
+                distribution[classObj.name] = this.students.filter(s => s.class === classObj.name).length;
+            });
+            return distribution;
+        }
+
+        // Get teachers distribution by status
+        getTeachersDistribution() {
+            const distribution = {
+                'Aktif': this.teachers.filter(t => t.status === 'Aktif').length,
+                'Cuti': this.teachers.filter(t => t.status === 'Cuti').length,
+                'Tidak Aktif': this.teachers.filter(t => t.status === 'Tidak Aktif').length
+            };
+            return distribution;
+        }
+    }
+
+    // ==================== CHART MANAGEMENT ====================
+    class ChartManager {
+        constructor() {
+            this.studentsChart = null;
+            this.teachersChart = null;
+        }
+
+        initCharts() {
+            this.initStudentsChart();
+            this.initTeachersChart();
+        }
+
+        initStudentsChart() {
+            const ctx = document.getElementById('studentsChart').getContext('2d');
+            const distribution = dataManager.getStudentsDistribution();
+            
+            this.studentsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(distribution),
+                    datasets: [{
+                        label: 'Jumlah Siswa',
+                        data: Object.values(distribution),
+                        backgroundColor: [
+                            '#3498db', '#2ecc71', '#e74c3c', '#f39c12', '#9b59b6', '#1abc9c'
+                        ],
+                        borderColor: [
+                            '#2980b9', '#27ae60', '#c0392b', '#d35400', '#8e44ad', '#16a085'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Distribusi Siswa per Kelas'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 5
+                            }
+                        }
+                    }
                 }
+            });
+        }
+
+        initTeachersChart() {
+            const ctx = document.getElementById('teachersChart').getContext('2d');
+            const distribution = dataManager.getTeachersDistribution();
+            
+            this.teachersChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(distribution),
+                    datasets: [{
+                        data: Object.values(distribution),
+                        backgroundColor: [
+                            '#2ecc71', '#f39c12', '#e74c3c'
+                        ],
+                        borderColor: [
+                            '#27ae60', '#e67e22', '#c0392b'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        updateCharts() {
+            if (this.studentsChart) {
+                const distribution = dataManager.getStudentsDistribution();
+                this.studentsChart.data.datasets[0].data = Object.values(distribution);
+                this.studentsChart.update();
+            }
+
+            if (this.teachersChart) {
+                const distribution = dataManager.getTeachersDistribution();
+                this.teachersChart.data.datasets[0].data = Object.values(distribution);
+                this.teachersChart.update();
             }
         }
+    }
 
-        function editStudent(studentId) {
-            showNotification('Fitur edit akan segera tersedia!', 'info');
+    // ==================== APPLICATION INITIALIZATION ====================
+    const dataManager = new DataManager();
+    const chartManager = new ChartManager();
+
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeApp();
+    });
+
+    function initializeApp() {
+        setupEventListeners();
+        loadSampleData();
+        
+        // Check if user is already logged in
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        if (isLoggedIn === 'true') {
+            showDashboard();
+            loadDashboardData();
+            chartManager.initCharts();
+        }
+    }
+
+    function setupEventListeners() {
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        
+        // Logout button
+        document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        
+        // Add student button
+        document.getElementById('addStudentBtn').addEventListener('click', () => openModal('studentModal'));
+        
+        // Add teacher button
+        document.getElementById('addTeacherBtn').addEventListener('click', () => openModal('teacherModal'));
+        
+        // Add class button
+        document.getElementById('addClassBtn').addEventListener('click', () => openModal('classModal'));
+        
+        // Student form
+        document.getElementById('studentForm').addEventListener('submit', handleStudentSubmit);
+        
+        // Teacher form
+        document.getElementById('teacherForm').addEventListener('submit', handleTeacherSubmit);
+        
+        // File upload
+        document.getElementById('fileInput').addEventListener('change', handleFileUpload);
+        
+        // Navigation
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', handleNavigation);
+        });
+    }
+
+    function loadSampleData() {
+        // Add some sample data if empty
+        if (dataManager.getStudentsCount() === 0) {
+            const sampleStudents = [
+                { nis: '2024001', name: 'Ahmad Fauzi', class: 'Kelas 1', gender: 'Laki-laki', address: 'Jl. Merdeka No. 123' },
+                { nis: '2024002', name: 'Siti Rahma', class: 'Kelas 1', gender: 'Perempuan', address: 'Jl. Sudirman No. 45' },
+                { nis: '2024003', name: 'Budi Santoso', class: 'Kelas 2', gender: 'Laki-laki', address: 'Jl. Gatot Subroto No. 67' }
+            ];
+
+            sampleStudents.forEach(student => {
+                dataManager.addStudent(student);
+            });
         }
 
-        // ==================== DASHBOARD ====================
-        function loadDashboardData() {
-            // Update counts
-            document.getElementById('studentsCount').textContent = dataManager.getStudentsCount();
-            document.getElementById('teachersCount').textContent = dataManager.getTeachersCount();
-            
-            // Load activities
-            loadRecentActivities();
+        if (dataManager.getTeachersCount() === 0) {
+            const sampleTeachers = [
+                { nip: '198003012003012001', name: 'Drs. Budi Santoso', subject: 'Matematika', class: 'Kelas 1', gender: 'Laki-laki', status: 'Aktif', phone: '081234567890', address: 'Jl. Pendidikan No. 10' },
+                { nip: '198104022003022002', name: 'Dra. Sari Indah', subject: 'Bahasa Indonesia', class: 'Kelas 2', gender: 'Perempuan', status: 'Aktif', phone: '081234567891', address: 'Jl. Guru No. 20' },
+                { nip: '198205032003032003', name: 'Rina Wijaya, S.Pd', subject: 'IPA', class: 'Kelas 3', gender: 'Perempuan', status: 'Aktif', phone: '081234567892', address: 'Jl. Sekolah No. 30' }
+            ];
+
+            sampleTeachers.forEach(teacher => {
+                dataManager.addTeacher(teacher);
+            });
+
+            dataManager.addActivity('Data sample guru dan siswa telah ditambahkan');
         }
 
-        function loadRecentActivities() {
-            const activities = dataManager.getActivities(5);
-            const tbody = document.querySelector('#activitiesTable tbody');
+        // Load initial data for UI
+        loadClassesToGrid();
+        loadSubjectsToGrid();
+        loadMaterialsToGrid();
+        loadQuestionsToTable();
+    }
+
+    // ==================== AUTHENTICATION ====================
+    function handleLogin(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        // Validasi login
+        if ((username === 'admin' && password === 'admin123') || 
+            (username === 'guru' && password === 'guru123') ||
+            (username && password)) { // Juga allow login dengan username/password apapun untuk demo
             
-            if (activities.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">Belum ada aktivitas</td></tr>';
-                return;
+            // Simpan status login
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('username', username);
+            
+            showDashboard();
+            showNotification('Login berhasil! Selamat datang di SDN 1 Karangpawitan', 'success');
+            loadDashboardData();
+            chartManager.initCharts();
+        } else {
+            showNotification('Username atau password salah! Coba: admin/admin123 atau guru/guru123', 'error');
+        }
+    }
+
+    function handleLogout() {
+        if (confirm('Apakah Anda yakin ingin keluar?')) {
+            // Hapus status login
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            
+            showLoginPage();
+            document.getElementById('loginForm').reset();
+            showNotification('Anda telah logout', 'info');
+        }
+    }
+
+    // ==================== MODAL MANAGEMENT ====================
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.add('hidden');
+    }
+
+    // ==================== STUDENT MANAGEMENT ====================
+    function handleStudentSubmit(e) {
+        e.preventDefault();
+        
+        const studentData = {
+            nis: document.getElementById('nis').value,
+            name: document.getElementById('studentName').value,
+            class: document.getElementById('studentClass').value,
+            gender: document.getElementById('studentGender').value,
+            address: document.getElementById('studentAddress').value
+        };
+
+        // Validate required fields
+        if (!studentData.nis || !studentData.name || !studentData.class || !studentData.gender) {
+            showNotification('Harap isi semua field yang wajib!', 'error');
+            return;
+        }
+
+        // Check for duplicate NIS
+        const existingStudent = dataManager.getStudents().find(s => s.nis === studentData.nis);
+        if (existingStudent) {
+            showNotification('NIS sudah terdaftar!', 'error');
+            return;
+        }
+
+        // Add student
+        dataManager.addStudent(studentData);
+        closeModal('studentModal');
+        showNotification('Data siswa berhasil disimpan!', 'success');
+        
+        // Refresh students table if on students page
+        if (!document.getElementById('studentsPage').classList.contains('hidden')) {
+            loadStudentsToTable();
+        }
+        
+        // Refresh dashboard data and charts
+        loadDashboardData();
+        chartManager.updateCharts();
+    }
+
+    function loadStudentsToTable() {
+        const students = dataManager.getStudents();
+        const tbody = document.getElementById('studentsTableBody');
+        
+        if (students.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Belum ada data siswa</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = students.map(student => `
+            <tr>
+                <td>${student.nis}</td>
+                <td>${student.name}</td>
+                <td>${student.class}</td>
+                <td>${student.gender}</td>
+                <td>
+                    <button class="btn btn-success btn-sm" onclick="editStudent('${student.id}')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteStudent('${student.id}')">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function deleteStudent(studentId) {
+        if (confirm('Apakah Anda yakin ingin menghapus siswa ini?')) {
+            const deletedStudent = dataManager.deleteStudent(studentId);
+            if (deletedStudent) {
+                showNotification('Siswa berhasil dihapus!', 'success');
+                loadStudentsToTable();
+                loadDashboardData();
+                chartManager.updateCharts();
             }
+        }
+    }
 
-            tbody.innerHTML = activities.map(activity => `
-                <tr>
-                    <td>${new Date(activity.timestamp).toLocaleDateString('id-ID')}</td>
-                    <td>${activity.description}</td>
-                    <td>${activity.user}</td>
-                </tr>
+    function editStudent(studentId) {
+        showNotification('Fitur edit akan segera tersedia!', 'info');
+    }
+
+    // ==================== TEACHER MANAGEMENT ====================
+    function handleTeacherSubmit(e) {
+        e.preventDefault();
+        
+        const teacherData = {
+            nip: document.getElementById('nip').value,
+            name: document.getElementById('teacherName').value,
+            subject: document.getElementById('teacherSubject').value,
+            class: document.getElementById('teacherClass').value,
+            gender: document.getElementById('teacherGender').value,
+            status: document.getElementById('teacherStatus').value,
+            phone: document.getElementById('teacherPhone').value,
+            address: document.getElementById('teacherAddress').value
+        };
+
+        // Validate required fields
+        if (!teacherData.nip || !teacherData.name || !teacherData.subject || !teacherData.gender || !teacherData.status) {
+            showNotification('Harap isi semua field yang wajib!', 'error');
+            return;
+        }
+
+        // Check for duplicate NIP
+        const existingTeacher = dataManager.getTeachers().find(t => t.nip === teacherData.nip);
+        if (existingTeacher) {
+            showNotification('NIP sudah terdaftar!', 'error');
+            return;
+        }
+
+        // Add teacher
+        dataManager.addTeacher(teacherData);
+        closeModal('teacherModal');
+        showNotification('Data guru berhasil disimpan!', 'success');
+        
+        // Refresh teachers table if on teachers page
+        if (!document.getElementById('teachersPage').classList.contains('hidden')) {
+            loadTeachersToTable();
+        }
+        
+        // Refresh dashboard data and charts
+        loadDashboardData();
+        chartManager.updateCharts();
+    }
+
+    function loadTeachersToTable() {
+        const teachers = dataManager.getTeachers();
+        const tbody = document.getElementById('teachersTableBody');
+        
+        if (teachers.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Belum ada data guru</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = teachers.map(teacher => `
+            <tr>
+                <td>${teacher.nip}</td>
+                <td>${teacher.name}</td>
+                <td>${teacher.subject}</td>
+                <td>${teacher.class || '-'}</td>
+                <td>
+                    <span class="badge ${teacher.status === 'Aktif' ? 'badge-success' : teacher.status === 'Cuti' ? 'badge-warning' : 'badge-danger'}">
+                        ${teacher.status}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-success btn-sm" onclick="editTeacher('${teacher.id}')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteTeacher('${teacher.id}')">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function deleteTeacher(teacherId) {
+        if (confirm('Apakah Anda yakin ingin menghapus guru ini?')) {
+            const deletedTeacher = dataManager.deleteTeacher(teacherId);
+            if (deletedTeacher) {
+                showNotification('Guru berhasil dihapus!', 'success');
+                loadTeachersToTable();
+                loadDashboardData();
+                chartManager.updateCharts();
+            }
+        }
+    }
+
+    function editTeacher(teacherId) {
+        showNotification('Fitur edit guru akan segera tersedia!', 'info');
+    }
+
+    // ==================== CLASS MANAGEMENT ====================
+    function loadClassesToGrid() {
+        const classes = dataManager.getClasses();
+        const grid = document.getElementById('classesGrid');
+        
+        grid.innerHTML = classes.map(classObj => `
+            <div class="material-card">
+                <div class="material-header">
+                    <div class="material-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div class="material-title">${classObj.name}</div>
+                </div>
+                <div class="material-description">
+                    <p><strong>Wali Kelas:</strong> ${classObj.homeroomTeacher || 'Belum ditentukan'}</p>
+                    <p><strong>Jumlah Siswa:</strong> ${classObj.studentCount} / ${classObj.capacity}</p>
+                    <p><strong>Tingkat:</strong> ${classObj.level}</p>
+                </div>
+                <div class="material-actions">
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-eye"></i> Lihat
+                    </button>
+                    <button class="btn btn-success btn-sm">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ==================== SUBJECT MANAGEMENT ====================
+    function loadSubjectsToGrid() {
+        const subjects = dataManager.getSubjects();
+        const grid = document.getElementById('subjectsGrid');
+        
+        // Group by grade
+        const subjectsByGrade = {
+            '1-2': subjects.filter(s => s.grade === '1-2'),
+            '3-4': subjects.filter(s => s.grade === '3-4'),
+            '5-6': subjects.filter(s => s.grade === '5-6')
+        };
+
+        let html = '';
+        
+        for (const [grade, gradeSubjects] of Object.entries(subjectsByGrade)) {
+            html += `
+                <div style="grid-column: 1 / -1;">
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem;">
+                        Mata Pelajaran Kelas ${grade}
+                    </h4>
+                </div>
+            `;
+            
+            html += gradeSubjects.map(subject => `
+                <div class="material-card">
+                    <div class="material-header">
+                        <div class="material-icon" style="background: linear-gradient(135deg, var(--info), #138496);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="material-title">${subject.name}</div>
+                    </div>
+                    <div class="material-description">
+                        <p><strong>Kategori:</strong> ${subject.category}</p>
+                        <p><strong>Jenjang:</strong> Kelas ${subject.grade}</p>
+                    </div>
+                    <div class="material-actions">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-eye"></i> Lihat
+                        </button>
+                    </div>
+                </div>
             `).join('');
         }
 
-        // ==================== NAVIGATION ====================
-        function handleNavigation() {
-            // Remove active class from all menu items
-            document.querySelectorAll('.menu-item').forEach(i => {
-                i.classList.remove('active');
-            });
-            
-            // Add active class to clicked menu item
-            this.classList.add('active');
-            
-            // Hide all pages
-            document.querySelectorAll('.page-content').forEach(page => {
-                page.classList.add('hidden');
-            });
-            
-            // Show selected page
-            const pageId = this.getAttribute('data-page');
-            document.getElementById(pageId).classList.remove('hidden');
-            
-            // Update page title
-            const pageTitle = this.querySelector('.menu-text').textContent;
-            document.getElementById('currentPageTitle').textContent = pageTitle;
+        grid.innerHTML = html;
+    }
 
-            // Load data for specific pages
-            if (pageId === 'studentsPage') {
-                loadStudentsToTable();
-            } else if (pageId === 'dashboardPage') {
+    // ==================== MATERIAL MANAGEMENT ====================
+    function loadMaterialsToGrid() {
+        const materials = dataManager.getMaterials();
+        const grid = document.getElementById('materialsGrid');
+        
+        // Group by grade
+        const materialsByGrade = {};
+        for (let grade = 1; grade <= 6; grade++) {
+            materialsByGrade[grade] = dataManager.getMaterialsByGrade(grade);
+        }
+
+        let html = '';
+        
+        for (const [grade, gradeMaterials] of Object.entries(materialsByGrade)) {
+            html += `
+                <div style="grid-column: 1 / -1;">
+                    <h4 style="color: var(--secondary); margin-bottom: 1rem; border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem;">
+                        Materi Pembelajaran Kelas ${grade}
+                    </h4>
+                </div>
+            `;
+            
+            html += gradeMaterials.map(material => `
+                <div class="material-card">
+                    <div class="material-header">
+                        <div class="material-icon" style="background: linear-gradient(135deg, var(--warning), #e67e22);">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        <div class="material-title">${material.title}</div>
+                    </div>
+                    <div class="material-description">
+                        <p>${material.description}</p>
+                        <p><strong>Mata Pelajaran:</strong> ${material.subject}</p>
+                    </div>
+                    <div class="material-actions">
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                        <button class="btn btn-success btn-sm">
+                            <i class="fas fa-eye"></i> Lihat
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        grid.innerHTML = html;
+    }
+
+    // ==================== QUESTION BANK MANAGEMENT ====================
+    function handleFileUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        // Validate file type
+        const allowedTypes = ['.pdf', '.doc', '.docx', '.ppt', '.pptx'];
+        const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+        
+        if (!allowedTypes.includes(fileExtension)) {
+            showNotification('Format file tidak didukung! Gunakan PDF, DOC, DOCX, PPT, atau PPTX.', 'error');
+            return;
+        }
+
+        // Validate file size (10MB max)
+        if (file.size > 10 * 1024 * 1024) {
+            showNotification('Ukuran file terlalu besar! Maksimal 10MB.', 'error');
+            return;
+        }
+
+        const questionData = {
+            fileName: file.name,
+            fileSize: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+            fileType: fileExtension,
+            class: 'Umum',
+            subject: 'Umum',
+            uploadDate: new Date().toLocaleDateString('id-ID'),
+            file: file
+        };
+
+        dataManager.addQuestion(questionData);
+        showNotification('File soal berhasil diupload!', 'success');
+        loadQuestionsToTable();
+        loadDashboardData();
+        
+        // Reset file input
+        e.target.value = '';
+    }
+
+    function loadQuestionsToTable() {
+        const questions = dataManager.getQuestions();
+        const tbody = document.getElementById('questionsTableBody');
+        
+        if (questions.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Belum ada soal yang diupload</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = questions.map(question => `
+            <tr>
+                <td>${question.fileName}</td>
+                <td>${question.class}</td>
+                <td>${question.subject}</td>
+                <td>${question.uploadDate}</td>
+                <td>${question.fileSize}</td>
+                <td>
+                    <button class="btn btn-primary btn-sm" onclick="downloadQuestion('${question.id}')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteQuestion('${question.id}')">
+                        <i class="fas fa-trash"></i> Hapus
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function downloadQuestion(questionId) {
+        const question = dataManager.getQuestions().find(q => q.id === questionId);
+        if (question && question.file) {
+            // Create a temporary download link
+            const url = URL.createObjectURL(question.file);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = question.fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Mengunduh file: ' + question.fileName, 'success');
+        } else {
+            showNotification('File tidak tersedia untuk diunduh', 'error');
+        }
+    }
+
+    function deleteQuestion(questionId) {
+        if (confirm('Apakah Anda yakin ingin menghapus soal ini?')) {
+            const deletedQuestion = dataManager.deleteQuestion(questionId);
+            if (deletedQuestion) {
+                showNotification('Soal berhasil dihapus!', 'success');
+                loadQuestionsToTable();
                 loadDashboardData();
             }
         }
+    }
 
-        // ==================== UI UTILITIES ====================
-        function showDashboard() {
-            document.getElementById('loginPage').classList.add('hidden');
-            document.getElementById('dashboard').classList.remove('hidden');
+    // ==================== DASHBOARD ====================
+    function loadDashboardData() {
+        // Update counts
+        document.getElementById('studentsCount').textContent = dataManager.getStudentsCount();
+        document.getElementById('teachersCount').textContent = dataManager.getTeachersCount();
+        document.getElementById('classesCount').textContent = dataManager.getClassesCount();
+        document.getElementById('questionsCount').textContent = dataManager.getQuestionsCount();
+        
+        // Load activities
+        loadRecentActivities();
+    }
+
+    function loadRecentActivities() {
+        const activities = dataManager.getActivities(5);
+        const tbody = document.querySelector('#activitiesTable tbody');
+        
+        if (activities.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align: center;">Belum ada aktivitas</td></tr>';
+            return;
         }
 
-        function showLoginPage() {
-            document.getElementById('dashboard').classList.add('hidden');
-            document.getElementById('loginPage').classList.remove('hidden');
-        }
+        tbody.innerHTML = activities.map(activity => `
+            <tr>
+                <td>${new Date(activity.timestamp).toLocaleDateString('id-ID')}</td>
+                <td>${activity.description}</td>
+                <td>${activity.user}</td>
+                <td><span class="badge badge-success">Selesai</span></td>
+            </tr>
+        `).join('');
+    }
 
-        function showNotification(message, type = 'info') {
-            // Remove existing notifications
-            const existingNotifications = document.querySelectorAll('.notification');
-            existingNotifications.forEach(notif => notif.remove());
-            
-            // Create new notification
-            const notification = document.createElement('div');
-            notification.className = `notification ${type}`;
-            notification.textContent = message;
-            document.body.appendChild(notification);
-            
-            // Auto remove after 3 seconds
-            setTimeout(() => {
+    // ==================== NAVIGATION ====================
+    function handleNavigation() {
+        // Remove active class from all menu items
+        document.querySelectorAll('.menu-item').forEach(i => {
+            i.classList.remove('active');
+        });
+        
+        // Add active class to clicked menu item
+        this.classList.add('active');
+        
+        // Hide all pages
+        document.querySelectorAll('.page-content').forEach(page => {
+            page.classList.add('hidden');
+        });
+        
+        // Show selected page
+        const pageId = this.getAttribute('data-page');
+        document.getElementById(pageId).classList.remove('hidden');
+        
+        // Update page title
+        const pageTitle = this.querySelector('.menu-text').textContent;
+        document.getElementById('currentPageTitle').textContent = pageTitle;
+
+        // Load data for specific pages
+        if (pageId === 'studentsPage') {
+            loadStudentsToTable();
+        } else if (pageId === 'teachersPage') {
+            loadTeachersToTable();
+        } else if (pageId === 'classesPage') {
+            loadClassesToGrid();
+        } else if (pageId === 'subjectsPage') {
+            loadSubjectsToGrid();
+        } else if (pageId === 'materialsPage') {
+            loadMaterialsToGrid();
+        } else if (pageId === 'questionsPage') {
+            loadQuestionsToTable();
+        } else if (pageId === 'dashboardPage') {
+            loadDashboardData();
+            chartManager.updateCharts();
+        }
+    }
+
+    // ==================== UI UTILITIES ====================
+    function showDashboard() {
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+    }
+
+    function showLoginPage() {
+        document.getElementById('dashboard').classList.add('hidden');
+        document.getElementById('loginPage').classList.remove('hidden');
+    }
+
+    function showNotification(message, type = 'info') {
+        // Remove existing notifications
+        const existingNotifications = document.querySelectorAll('.notification');
+        existingNotifications.forEach(notif => notif.remove());
+        
+        // Create new notification
+        const notification = document.createElement('div');
+        notification.className = `notification ${type}`;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+            if (notification.parentNode) {
                 notification.remove();
-            }, 3000);
-        }
-
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            const modal = document.getElementById('studentModal');
-            if (event.target === modal) {
-                closeModal();
             }
-        }
+        }, 5000);
+    }
 
-        // Initialize dashboard data on first load
-        setTimeout(loadDashboardData, 100);
-    </script>
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.add('hidden');
+        }
+    }
+
+    // Initialize dashboard data on first load
+    setTimeout(loadDashboardData, 100);
+</script>
 </body>
 </html>
